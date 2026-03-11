@@ -1,0 +1,210 @@
+
+/* VirtualRoom.module.css */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 20px;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0 0 2px;
+}
+.subtitle {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  margin: 0;
+  min-height: 1em;
+}
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.themeRow {
+  display: flex;
+  gap: 4px;
+}
+.themeBtn {
+  padding: 4px 10px;
+  font-size: 0.73rem;
+  font-weight: 500;
+  border-radius: 99px;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.themeBtn.active {
+  border-color: #6DBB63;
+  background: #EAF7E8;
+  color: #3A8A30;
+}
+.editBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 10px;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.editBtn.editBtnActive {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  color: var(--color-accent);
+}
+
+/* ── Canvas ──────────────────────────────────────────────────────────────── */
+.canvasWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  max-height: 480px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1.5px solid var(--color-border);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  cursor: crosshair;
+}
+.canvasWrap.placing {
+  cursor: cell;
+}
+
+/* Mode pill overlay */
+.modePill {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 14px;
+  background: rgba(0,0,0,0.56);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 500;
+  border-radius: 99px;
+  pointer-events: none;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+}
+
+/* ── Edit toolbar (item selected) ─────────────────────────────────────── */
+.editToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-accent);
+  border-radius: 14px;
+  gap: 8px;
+}
+.toolbarLabel {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.toolbarBtns {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.toolbarMove {
+  padding: 5px 12px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  border-radius: 8px;
+  border: 1.5px solid var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  color: var(--color-accent);
+  cursor: pointer;
+}
+.toolbarDelete {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  border-radius: 8px;
+  border: 1.5px solid #E55;
+  background: #FEE8E8;
+  color: #C33;
+  cursor: pointer;
+}
+
+/* ── Inventory section ───────────────────────────────────────────────────── */
+.inventorySection {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: 18px;
+  padding: 14px 16px;
+}
+.sectionTitle {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: 10px;
+  letter-spacing: 0.01em;
+}
+.inventoryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+  gap: 8px;
+}
+.invItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px 8px;
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.13s, background 0.13s;
+}
+.invItem.selectedInv {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+}
+.invEmoji {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.invName {
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.invEmpty {
+  grid-column: 1/-1;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  padding: 20px 0;
+}

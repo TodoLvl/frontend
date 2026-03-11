@@ -1,0 +1,186 @@
+/* ItemShop.module.css */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-bottom: var(--space-8);
+}
+
+.header { display: flex; align-items: flex-start; justify-content: space-between; }
+.titleGroup { display: flex; flex-direction: column; gap: var(--space-1); }
+
+.title {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+}
+
+.subtitle { font-size: var(--text-sm); color: var(--color-text-secondary); }
+
+.balanceCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4) var(--space-5);
+  box-shadow: var(--shadow-sm);
+}
+
+.balanceWrap { display: flex; flex-direction: column; }
+
+.balanceLabel {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+}
+
+.balanceValue {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: var(--space-1);
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  transition:
+    background var(--duration-fast),
+    color      var(--duration-fast),
+    border-color var(--duration-fast);
+}
+
+.tab.active {
+  background: var(--color-accent);
+  color: var(--color-primary-fg);
+  border-color: var(--color-accent);
+}
+
+.tab:hover:not(.active) {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-3);
+}
+
+.card {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast),
+    box-shadow   var(--duration-fast),
+    transform    var(--duration-fast) var(--ease-spring);
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover:not(.owned) {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-accent-dim);
+  transform: translateY(-1px);
+}
+
+.card.owned {
+  background: var(--color-bg-subtle);
+  border-color: var(--color-border);
+  cursor: default;
+}
+
+.cardEmoji {
+  font-size: 40px;
+  line-height: 1;
+  transition: transform var(--duration-fast) var(--ease-spring);
+}
+
+.card:hover:not(.owned) .cardEmoji { transform: scale(1.08) translateY(-2px); }
+
+.cardName {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+  text-align: center;
+}
+
+.cardPrice {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.priceGold   { color: var(--color-gold); }
+.priceLocked { color: var(--color-success); }
+
+/* Confirm modal */
+.confirmBody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+  padding: var(--space-4) 0;
+}
+
+.confirmEmoji { font-size: 56px; }
+
+.confirmName {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-primary);
+}
+
+.confirmPrice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-md);
+  color: var(--color-gold);
+  font-weight: var(--weight-bold);
+  font-family: var(--font-mono);
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-sm);
+}
+
+.confirmBalance { font-size: var(--text-xs); color: var(--color-text-tertiary); }
+.insufficient   { color: var(--color-danger); font-size: var(--text-sm); font-weight: var(--weight-medium); }

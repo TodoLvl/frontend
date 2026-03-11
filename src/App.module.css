@@ -1,0 +1,43 @@
+/* App.module.css */
+.layout {
+  min-height: 100dvh;
+}
+
+/* ── Mobile ── */
+.main {
+  min-height: 100dvh;
+  padding:
+    var(--space-5)
+    var(--space-4)
+    calc(var(--nav-height-mobile) + var(--space-4))
+    var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .main {
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
+}
+
+/* ── Desktop: sidebar offset + centered content ── */
+@media (min-width: 1024px) {
+  .main {
+    margin-left: var(--sidebar-width);
+    padding: var(--space-10) var(--space-10);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+}
+
+/* Content column */
+.content {
+  width: 100%;
+  max-width: 720px;
+}
+
+/* Page transition wrapper */
+.pageWrap {
+  width: 100%;
+}
